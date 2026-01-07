@@ -1,0 +1,14 @@
+{
+  "name": "centre-sante-gratuit",
+  "version": "1.0.0",
+  "description": "Configuration pour hébergement gratuit",
+  "scripts": {
+    "build": "npm run build",
+    "deploy-vercel": "vercel --prod",
+    "deploy-netlify": "netlify deploy --prod --dir=public",
+    "deploy-render": "git push origin main"
+  },
+  "devDependencies": {
+    "@vercel/node": "^3.0.0"
+  }
+}

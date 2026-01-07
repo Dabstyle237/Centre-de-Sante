@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "name": "centre-sante",
+  "builds": [
+    {
+      "src": "public/index.php",
+      "use": "@vercel/php"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/(.*)",
+      "dest": "public/index.php"
+    }
+  ],
+  "env": {
+    "APP_NAME": "Centre de Santé",
+    "APP_ENV": "production",
+    "APP_DEBUG": "false",
+    "APP_URL": "https://votre-app.vercel.app"
+  },
+  "functions": {
+    "public/index.php": {
+      "runtime": "php"
+    }
+  }
+}

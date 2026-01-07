@@ -1,0 +1,39 @@
+services:
+  # Service Web PHP
+  - type: web
+    name: centre-sante-web
+    runtime: php
+    plan: free
+    buildCommand: |
+      composer install --no-dev --optimize-autoloader
+      npm install
+      npm run build
+    startCommand: php artisan serve --host=0.0.0.0 --port=10000
+    envVars:
+      - key: APP_NAME
+        value: Centre de Santé
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: false
+      - key: APP_URL
+        value: https://votre-app.onrender.com
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: DB_DATABASE
+        value: /opt/render/project/src/database/database.sqlite
+      - key: CACHE_DRIVER
+        value: database
+      - key: SESSION_DRIVER
+        value: database
+      - key: QUEUE_CONNECTION
+        value: database
+
+  # Base de données PostgreSQL (gratuite)
+  - type: pserv
+    name: centre-sante-db
+    runtime: postgres
+    plan: free
+    databases:
+      - name: centre_sante
+        user: centre_sante_user
